@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koin Mining Mini App</title>
+    <!-- Script wajib agar terhubung dengan sistem Telegram -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    
+    <style>
+        body {
+            background-color: #121212;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            margin-top: 50px;
+        }
+        h1 {
+            font-size: 24px;
+            color: #aaaaaa;
+        }
+        .score {
+            font-size: 48px;
+            font-weight: bold;
+            color: #ffd700;
+            margin: 10px 0 40px 0;
+        }
+        .coin-btn {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffe066, #f5b041);
+            border: 5px solid #d35400;
+            font-size: 18px;
+            font-weight: bold;
+            color: #792700;
+            cursor: pointer;
+            box-shadow: 0 10px 0 #b33939;
+            transition: all 0.1s ease;
+        }
+        .coin-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 4px 0 #b33939;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>SALDO TAMBANG</h1>
+        <div class="score" id="balance">0</div>
+        
+        <!-- Tombol koin emas yang bisa diklik -->
+        <button class="coin-btn" onclick="tambahKoin()">KETUK DISINI</button>
+    </div>
+
+    <script>
+        // Meminta Telegram untuk membuka aplikasi dalam mode layar penuh
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        let koin = 0;
+
+        function tambahKoin() {
+            koin += 1; // Menambah 1 koin setiap kali diketuk
+            document.getElementById('balance').innerText = koin; // Memperbarui angka di layar
+            
+            // Efek getar HP saat diketuk (fitur bawaan Telegram)
+            if (tg.HapticFeedback) {
+                tg.HapticFeedback.impactOccurred('medium');
+            }
+        }
+    </script>
+</body>
+</html>
